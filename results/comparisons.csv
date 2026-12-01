@@ -1,0 +1,4 @@
+first,second,accuracy_difference,p_value,holm_p_value,significant_at_05
+median_depth,logistic,0.0,1.0,1.0,False
+median_depth,mlp,0.0,1.0,1.0,False
+logistic,mlp,0.0,1.0,1.0,False

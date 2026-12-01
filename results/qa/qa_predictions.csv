@@ -1,0 +1,12 @@
+pair_id,scene,answer,model_cue,image_only_raw,image_plus_token_raw,image_only,image_plus_token
+674fcde4b18a55bd91c4,navruz-tea,B,B NEARER_THAN A,A,A,A,A
+851b3a68e1a2f7adb8b3,navruz-tea,B,B NEARER_THAN A,A,A,A,A
+e45b18142fec69e52fa7,hong-kong-breakfast,B,B NEARER_THAN A,A,A,A,A
+4f72260f547d5a58734f,soul-origin,B,B NEARER_THAN A,A,A,A,A
+b40bd59ea3edf3a38081,bl-brasserie,B,B NEARER_THAN A,A,A,A,A
+74318b58e0810b5db368,friendsgiving,A,A NEARER_THAN B,A,A,A,A
+40913822c08734416791,christmas-dinner,A,A NEARER_THAN B,A,A,A,A
+afff8785159ce51b9dbe,dark-gadgets,B,B NEARER_THAN A,A.,A,A,A
+4784d7f04feeb67541f2,pawn-line,A,A NEARER_THAN B,A,A,A,A
+a5029d8379cc041daec9,cricket-table,B,B NEARER_THAN A,A,A,A,A
+7f505661372d2c9405b7,cricket-table,B,B NEARER_THAN A,A,A,A,A

@@ -1,0 +1,56 @@
+{
+  "minimum_gap_cm": 10,
+  "selected_by_validation": "median_depth",
+  "validation_accuracy": {
+    "median_depth": 1.0,
+    "logistic": 1.0,
+    "mlp": 1.0
+  },
+  "learned_model_settings": {
+    "logistic": {
+      "hidden_units": 0,
+      "l2": 0.001,
+      "validation_accuracy": 1.0
+    },
+    "mlp": {
+      "hidden_units": 24,
+      "l2": 0.001,
+      "validation_accuracy": 1.0
+    }
+  },
+  "splits": {
+    "test": {
+      "photos": 9,
+      "scenes_with_eligible_pairs": 9,
+      "eligible_pairs": 11,
+      "ordinal_pairs": 11,
+      "labels_a": 3,
+      "labels_b": 8,
+      "excluded_near_ties": 0,
+      "excluded_uncertain": 0,
+      "excluded_unlabeled": 2
+    },
+    "train": {
+      "photos": 30,
+      "scenes_with_eligible_pairs": 28,
+      "eligible_pairs": 34,
+      "ordinal_pairs": 34,
+      "labels_a": 18,
+      "labels_b": 16,
+      "excluded_near_ties": 0,
+      "excluded_uncertain": 0,
+      "excluded_unlabeled": 4
+    },
+    "validation": {
+      "photos": 9,
+      "scenes_with_eligible_pairs": 9,
+      "eligible_pairs": 12,
+      "ordinal_pairs": 12,
+      "labels_a": 8,
+      "labels_b": 4,
+      "excluded_near_ties": 0,
+      "excluded_uncertain": 0,
+      "excluded_unlabeled": 3
+    }
+  }
+}

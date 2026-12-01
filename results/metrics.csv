@@ -1,0 +1,4 @@
+model,accuracy,macro_f1,accuracy_ci_low,accuracy_ci_high,pairs,scenes
+median_depth,1.0,1.0,1.0,1.0,11,9
+logistic,1.0,1.0,1.0,1.0,11,9
+mlp,1.0,1.0,1.0,1.0,11,9

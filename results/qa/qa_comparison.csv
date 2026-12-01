@@ -1,0 +1,2 @@
+first,second,accuracy_difference,p_value,holm_p_value,significant_at_05
+image_only,image_plus_token,0.0,1.0,1.0,False

@@ -1,0 +1,3 @@
+condition,accuracy,accuracy_ci_low,accuracy_ci_high,invalid_answers,pairs
+image_only,0.2727272727272727,0.0,0.6,0,11
+image_plus_token,0.2727272727272727,0.0,0.6,0,11

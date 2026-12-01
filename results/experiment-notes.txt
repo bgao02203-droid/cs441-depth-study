@@ -1,0 +1,26 @@
+CS 441 relative depth experiments
+
+The study used 48 Wikimedia Commons photos across 46 scene groups and 57 visually annotated object pairs. Training used 34 pairs from 28 scenes, validation used 12 pairs from 9 scenes, and the held-out test set used 11 pairs from 9 scenes. The image credits, split assignments, boxes, and reasoning behind the labels are included under data/. The contact sheets under label-review/ show all 11 test pairs in their scoring orientation.
+
+Pairwise depth classification
+
+                                    Correct        Accuracy        Macro-F1
+Depth Anything V2 box median          11/11          100.0%           1.000
+Logistic regression                    11/11          100.0%           1.000
+One-hidden-layer MLP                  11/11          100.0%           1.000
+
+The logistic and MLP variants both use differences in box geometry and estimated depth statistics. The validation comparison tied at 12/12, so the simpler median-depth rule supplied the spatial relations in the QA comparison. The selected logistic penalty was 0.001. The selected MLP used 24 hidden units and a 0.001 penalty.
+
+On the test set, the accuracy difference for every pair of methods was zero. Each Holm-adjusted p-value was 1.000 in the two-sided, paired scene-level permutation test. No test result distinguished the learned variants from the median baseline. The scene bootstrap returned 100%–100% because the observed data contained no errors to resample. This interval is uninformative about generalization. As a separate scene-level summary, all nine test scenes had every studied pair correct, with an exact binomial 95% interval of approximately 66%–100% for all-pairs-correct per scene if scenes are treated as independently sampled.
+
+Visual question answering
+
+SmolVLM2 answered the same question about each of the 11 held-out image pairs with identical box overlays. The spatial-token condition added the validation-selected depth rule's relation. Both conditions scored 3/11 (27.3%), for a difference of 0.0 percentage points and a paired scene-level p-value of 1.000. The normalized answer was A for all 11 questions in each condition and there were no invalid answers. All 11 provided relations agreed with the reference labels. The experiment found no benefit from the token for this checkpoint, prompt, and small set. In the pawn-line image, the depth classifiers and both QA conditions correctly picked A. In the cricket-table image, the depth rule correctly put the white plate closer than the cylinder, while SmolVLM2 picked A despite receiving the relation B NEARER_THAN A.
+
+Limitations
+
+The sample was screened for clear ordering evidence and includes just nine independent holdout scenes. Codex assigned the reference labels by visual inspection, with the evidence recorded in the manifest. The team manually reviewed and confirmed the labels and test examples. The labels represent relative order based on visual evidence. The project uses public photos, and possible overlap with pretrained model data was not measured. Do not generalize the perfect observed accuracy to harder, ambiguous scenes or to absolute depth estimation.
+
+Reproduction
+
+Use the three commands under “Run the experiment” in README.md. The pretrained inference runs used CPU PyTorch 2.9.1, Torchvision 0.24.1, Transformers 4.57.6, NumPy 2.5.5, and Pillow 13.0.0. The pairwise classifiers and metrics used NumPy 2.3.5. Depth Anything V2 Small used revision 5426e4f0f36572d16453bbda7a8389317b1bef99 and the slow image processor. SmolVLM2-500M-Video-Instruct used revision 4cde9d208e19519c36917aa170fffc7e381aa0ad and a 768-pixel preprocessing long edge in both conditions. Model weights can be downloaded using the published model identifiers and revisions.
